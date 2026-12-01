@@ -1,0 +1,5 @@
+# Copy to .jacdignore in the folder where you run check.py.
+# One entry per line. Text that contains an entry (case-insensitive) is skipped.
+# Use it for product names, feature names and wording that must stay.
+search ingredients
+welcome to the jungle

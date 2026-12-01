@@ -13,6 +13,8 @@ Checks per changed file
   anything else: reported as NOT CHECKED
 Exit code 1 if any file is BROKEN or NOT CHECKED."""
 import sys, os, re, json, subprocess
+
+__version__ = '1.0.0'
 import xml.etree.ElementTree as ET
 
 PH = re.compile(r'%%|%(?:\d+\$)?[-+0 #]*\d*(?:\.\d+)?(?:ll|l|hh|h|z|q)?[@dDiuUxXoOfFeEgGcCsSpaA]|\$\{[^}]*\}|\\\([^)]*\)|\{[A-Za-z0-9_.,: ]*\}|\$[A-Za-z_]\w*|</?[A-Za-z][^>]*>|&[a-z]+;|\\[ntr"\']')
@@ -135,6 +137,7 @@ def pairs(argv):
         yield b, open(a, encoding='utf-8').read(), open(b, encoding='utf-8').read()
 
 def main(argv):
+    if argv and argv[0] == '--version': print('JACD verify ' + __version__); return 0
     if not argv or (argv[0] != '--git' and len(argv) != 2): print(__doc__); return 2
     bad = n = 0
     for name, old, new in pairs(argv):

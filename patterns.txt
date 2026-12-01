@@ -1,0 +1,122 @@
+# JACD pattern list. One regular expression per line, case-insensitive.
+# A text that matches a line is reported as FILLER. Lines starting with # and empty lines are ignored.
+# Button and link labels are anchored (^…$) so that the same words inside a sentence do not match.
+# Add a pattern together with a test case in tests/ (see CONTRIBUTING.md).
+
+# --- English: explainer and question headings
+how it works
+what it does
+what you need
+what the app (does|shows)
+why (this|it) matters
+see it (yourself|in action)
+where it works
+what works
+under the hood
+good to know
+everything you need
+at a glance
+
+# --- English: mood and empty intensifiers
+built for the
+made for the
+next level
+\bseamless(ly)?\b
+\beffortless(ly)?\b
+\bunleash
+game[- ]chang
+\brevolution(ary|i[sz]e[sd]?|i[sz]ing)\b
+supercharge
+
+# --- English: app filler
+\boops\b
+let.s (go|get started)
+welcome to
+^discover\b
+bug ?fixes and performance improvements
+^learn more\W*$
+
+# --- Deutsch
+so funktioniert.s
+so geht.s
+so einfach geht.s
+was du brauchst
+was es kann
+was die app (kann|zeigt)
+wie alles zusammenspielt
+gut zu wissen
+alles, was du
+auf einen blick
+gebaut für die
+gemacht für die
+wie von zauberhand
+\bnahtlos
+\bmühelos
+\brevolutionär
+\bups\b
+los geht.s
+willkommen bei
+^entdecke\b
+fehlerbehebungen und leistungsverbesserungen
+^mehr erfahren\W*$
+
+# --- Français
+comment ça marche
+ce dont vous avez besoin
+en un clin d.œil
+sans effort
+révolutionnaire
+^découvrez\b
+bienvenue (sur|dans|chez)
+c.est parti
+^en savoir plus\W*$
+\boups\b
+corrections de bugs et améliorations des performances
+
+# --- Español
+cómo funciona
+lo que necesitas
+de un vistazo
+sin esfuerzo
+revolucionari[oa]
+^descubre\b
+bienvenid[oa] a
+¡vamos!
+^(saber|leer) más\W*$
+^más información\W*$
+corrección de errores y mejoras de rendimiento
+
+# --- Italiano
+come funziona
+cosa ti serve
+a colpo d.occhio
+senza sforzo
+rivoluzionari[oa]
+^scopri\b
+benvenut[oa] (in|su|a)\b
+\biniziamo\b
+correzioni di bug e miglioramenti delle prestazioni
+
+# --- Nederlands
+hoe het werkt
+wat je nodig hebt
+in één oogopslag
+\bmoeiteloos
+revolutionair
+^ontdek\b
+welkom bij
+aan de slag
+^meer informatie\W*$
+\boeps\b
+bugfixes en prestatieverbeteringen
+
+# --- Português
+o que (você precisa|precisas)
+num relance
+sem esforço
+revolucionári[oa]
+^descubra\b
+bem-vind[oa] (ao|à|a)\b
+vamos lá
+^saiba mais\W*$
+correções de bugs e melhorias de desempenho

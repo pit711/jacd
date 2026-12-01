@@ -23,6 +23,9 @@ EXPECT = {
     'Resources.resw': [('FILLER', 3, "Let's get started")],
     'MainWindow.xaml': [('FILLER', 3, 'Welcome to the transmitter'), ('SLOGAN', 1, 'Powerful. Simple.')],
     'Dialog.cs': [('FILLER', 4, 'Oops! Something went wrong.')],
+    # French, Spanish, Dutch, Italian, Portuguese
+    'accueil.html': [('FILLER', 3, 'Comment ça marche'), ('FILLER', 5, 'En savoir plus'), ('FILLER', 6, 'Cómo funciona'), ('FILLER', 8, 'Hoe het werkt'),
+                     ('FILLER', 9, 'Come funziona'), ('FILLER', 10, 'Saiba mais')]       # 'learn more' inside a sentence is no hit,
 }
 bad = 0
 for f, want in EXPECT.items():

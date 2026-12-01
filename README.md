@@ -36,8 +36,11 @@ In Claude Code: `/deslopper <what to check>`, or write "deslop this".
 | `SKILL.md` | Patterns, replacement rules, file locations, procedure, limits. English; Claude Code loads this file. |
 | `SKILL.de.md` | German version of `SKILL.md`. |
 | `check.py` | Lists headings and reports filler, slogans and duplicates with file and line. Reads only. |
+| `patterns.txt` | The filler patterns: English, German, French, Spanish, Italian, Dutch, Portuguese. |
 | `verify.py` | Compares before and after: only text may have changed. |
+| `.jacdignore.example` | Template for the ignore list. |
 | `docs/` | Images of this README and their HTML sources. |
+| `CONTRIBUTING.md`, `CHANGELOG.md` | How to add patterns and formats; versions. |
 | `tests/` | Sample files per format and `run.py`. |
 
 ## check.py
@@ -66,9 +69,9 @@ Output for `tests/samples/page.html`:
 
 | Hit | Meaning |
 |---|---|
-| `FILLER` | Phrase from the pattern list, English or German. |
+| `FILLER` | Phrase from `patterns.txt`. |
 | `SLOGAN` | Two short sentences in a heading, a button or a string whose key contains `title`, `button`, `cta` or similar. |
-| `DUP` | The same text of 40 characters or more twice in one file. |
+| `DUP` | The same sentence (6 words or more) twice in one HTML or Markdown page. |
 
 - Input: files, folders, URLs.
 - Websites: HTML, Markdown, text, `.json`.
@@ -77,10 +80,24 @@ Output for `tests/samples/page.html`:
 - Windows: `.resw`, `.resx`, text attributes in `.xaml`, `MessageBox.Show` and text properties in `.cs`.
 - Flutter: `.arb`, UI calls in `.dart`.
 - Exit code: 1 with hits, 0 without. Usable as a pre-commit hook or CI step.
-- Ignore list: `.jacdignore` in the current folder or `--ignore FILE`. One entry per line; text that contains an entry is skipped.
+- Ignore list: `.jacdignore` in the current folder or `--ignore FILE`. One entry per line; text that contains an entry is skipped. Template: `.jacdignore.example`.
+- Own patterns: `--patterns FILE` replaces `patterns.txt`.
+- Version: `python3 check.py --version`.
 - Requires Python 3 and `curl`.
 - Skips build folders and folders that start with a dot.
 - Limits: matches a fixed pattern list and misses filler that is not on it. It does not compare text across files. In source code it sees only string literals in known UI calls.
+- Tried on five public projects (Android, iOS, Flutter, Windows): no crash, up to 3 seconds per project.
+
+### Pre-commit hook
+
+```sh
+cat > .git/hooks/pre-commit <<'EOF'
+#!/bin/sh
+python3 ~/.claude/skills/deslopper/check.py $(git diff --cached --name-only --diff-filter=ACM) || {
+  echo "JACD: filler found. Fix it or add the text to .jacdignore."; exit 1; }
+EOF
+chmod +x .git/hooks/pre-commit
+```
 
 ## verify.py
 
@@ -105,6 +122,10 @@ python3 verify.py old/ new/          # two folders or two files
 ```sh
 python3 tests/run.py
 ```
+
+## Contributing
+
+See `CONTRIBUTING.md`.
 
 ## License
 

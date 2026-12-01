@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
 """JACD check: finds marketing filler in websites and app copy.
 
-  python3 check.py [--json] [--ignore FILE] <file | folder | https://url> ...
+  python3 check.py [--json] [--ignore FILE] [--patterns FILE] <file | folder | https://url> ...
+  python3 check.py --version
 
 Reads HTML (also from URLs), Markdown/text, iOS (.strings, .xcstrings, Info.plist, .swift), Android (strings.xml, .kt),
 Windows (.resx, .resw, .xaml, .cs), Flutter/web (.arb, .json, .dart). In source code it reads only the text of UI calls
 such as Text("…"), Button("…") or Content="…". It never changes a file.
-Reports  FILLER  known filler phrase (English and German)
+Reports  FILLER  phrase from patterns.txt (English, German, French, Spanish, Italian, Dutch, Portuguese)
          SLOGAN  two short sentences in a heading, button or title string
-         DUP     the same text twice in one file
+         DUP     the same sentence twice in one page (HTML, Markdown)
 Ignore list: .jacdignore in the current folder or --ignore FILE; one entry per line, text that contains an entry is skipped.
 Exit code 1 when there are hits. It only knows known patterns; new filler has to be read."""
 import sys, os, re, html, json, subprocess
 
-PHRASES = [
-    # explainer and question headings
-    r'how it works', r'what it does', r'what you need', r'what the app (does|shows)', r'why (this|it) matters', r'see it (yourself|in action)',
-    r'where it works', r'what works', r'under the hood', r'good to know', r'everything you need', r'at a glance',
-    r'so funktioniert.s', r'so geht.s', r'so einfach geht.s', r'was du brauchst', r'was es kann', r'was die app (kann|zeigt)',
-    r'wie alles zusammenspielt', r'gut zu wissen', r'alles, was du', r'auf einen blick',
-    # mood and empty intensifiers
-    r'built for the', r'made for the', r'gebaut für die', r'gemacht für die', r'wie von zauberhand', r'next level',
-    r'\bseamless(ly)?\b', r'\beffortless(ly)?\b', r'\bunleash', r'game[- ]chang', r'\bnahtlos', r'\bmühelos', r'revolution', r'supercharge',
-    # app filler
-    r'\boops\b', r'\bups\b', r'los geht.s', r"let.s (go|get started)", r'willkommen bei', r'welcome to', r'\bentdecke\b', r'\bdiscover\b',
-    r'bug ?fixes and performance improvements', r'fehlerbehebungen und leistungsverbesserungen', r'mehr erfahren', r'learn more',
-]
-RX = [re.compile(p, re.I) for p in PHRASES]
+__version__ = '1.0.0'
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def load_patterns(path=None):
+    """Regular expressions from patterns.txt (next to this script) or from another file."""
+    out = []
+    for n, x in enumerate(open(path or os.path.join(HERE, 'patterns.txt'), encoding='utf-8'), 1):
+        x = x.strip()
+        if not x or x.startswith('#'): continue
+        try: out.append(re.compile(x, re.I))
+        except re.error as e: sys.exit('patterns.txt line %d: %s' % (n, e))
+    return out
+
+RX = load_patterns()
 TWO = re.compile(r'^[A-ZÄÖÜ][^.!?]{2,28}\.\s+[A-ZÄÖÜ][^.!?]{2,28}\.$')      # "One board. That's all."
 TITLEKEY = re.compile(r'title|head|btn|button|cta|slogan|tagline|claim', re.I)   # string keys that hold headings or buttons
 EXT = ('.html', '.htm', '.md', '.txt', '.strings', '.xcstrings', '.xml', '.arb', '.json', '.plist', '.swift', '.kt', '.dart', '.resx', '.resw', '.xaml', '.cs')
@@ -36,6 +37,7 @@ TEXTCALL = r'Text|Toggle|TextField|SecureField|Picker|Link|Menu|ProgressView|Con
 CALL = re.compile(r'(?<![A-Za-z0-9_])(?P<fn>' + HEADCALL + '|' + TEXTCALL + r')\s*(?:\(|:)\s*(?:[A-Za-z_]+\s*[:=]\s*)?(?:context\s*,\s*)?(?P<q>"|\')(?P<t>(?:\\.|(?!(?P=q)).)*)(?P=q)')
 HEADFN = re.compile(r'^(' + HEADCALL + r')$')
 SKIP = ('node_modules', 'build', 'Pods', 'DerivedData', 'bin', 'obj', 'dist', 'vendor', 'Carthage')   # plus every folder that starts with a dot
+CODEISH = re.compile(r'[{}=<>;\\@|`]|\w\(|://')                                  # text that looks like code, markup or a URL
 DUPMIN = 40                                                                  # shortest text reported as duplicate
 
 def clean(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
@@ -66,7 +68,7 @@ def texts(name, s):
                     if not str(k).startswith('@'): walk(v, path + [str(k)])
             elif isinstance(o, list):
                 for i, v in enumerate(o): walk(v, path + [str(i)])
-            elif isinstance(o, str) and o.strip():
+            elif isinstance(o, str) and o.strip() and (n.endswith('.arb') or ' ' in o.strip()):       # plain .json: skip tags, ids, enum values
                 key = '.'.join(path)
                 out.append(('head' if TITLEKEY.search(key) else 'text', key, o, line(s, max(0, s.find(json.dumps(o, ensure_ascii=False))))))
         try: walk(json.loads(s), [])
@@ -124,10 +126,11 @@ def sources(args):
 def check(label, name, s, ignore=()):
     """Returns (headings, hits); a hit is a dict with file, line, kind, where, text."""
     heads, hits, seen, first = [], [], set(), {}
+    dup_ok = name.lower().endswith(('.html', '.htm', '.md'))      # pages only: in resources and code the same text in two places is normal
     for kind, where, t, ln in texts(name, s):
         if any(i in t.lower() for i in ignore): continue
         if kind == 'head' and where in ('h1', 'h2', 'h3', 'h4'): heads.append((where, t, ln))
-        if kind != 'meta' and len(t) >= DUPMIN:
+        if dup_ok and kind != 'meta' and len(t) >= DUPMIN and len(t.split()) >= 6 and not CODEISH.search(t):
             if t in first and first[t] != ln and ('DUP', t) not in seen:
                 seen.add(('DUP', t)); hits.append(dict(file=label, line=ln, kind='DUP', where='also line %d' % first[t], text=t))
             first.setdefault(t, ln)
@@ -142,7 +145,11 @@ def load_ignore(path):
     return tuple(x.strip().lower() for x in open(path, encoding='utf-8') if x.strip() and not x.startswith('#'))
 
 def main(argv):
+    global RX
+    if '--version' in argv: print('JACD check ' + __version__); return 0
     as_json = '--json' in argv; argv = [a for a in argv if a != '--json']
+    if '--patterns' in argv:
+        i = argv.index('--patterns'); RX = load_patterns(argv[i + 1]); del argv[i:i + 2]
     ign = '.jacdignore'
     if '--ignore' in argv:
         i = argv.index('--ignore'); ign = argv[i + 1]; del argv[i:i + 2]

@@ -36,8 +36,11 @@ In Claude Code: `/deslopper <was geprüft werden soll>` oder „desloppe das“ 
 | `SKILL.md` | Muster, Ersatzregeln, Fundorte der Texte, Vorgehen, Grenzen. Englisch; diese Datei lädt Claude Code. |
 | `SKILL.de.md` | Deutsche Fassung von `SKILL.md`. |
 | `check.py` | Listet Überschriften auf und meldet Floskeln, Slogans und Doppeltes mit Datei und Zeile. Liest nur. |
+| `patterns.txt` | Die Floskel-Muster: Englisch, Deutsch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch. |
 | `verify.py` | Vergleicht vorher und nachher: Nur Text darf sich geändert haben. |
+| `.jacdignore.example` | Vorlage für die Ausnahmeliste. |
 | `docs/` | Bilder dieser Readme und ihre HTML-Quellen. |
+| `CONTRIBUTING.md`, `CHANGELOG.md` | Muster und Formate ergänzen; Versionen. Beide englisch. |
 | `tests/` | Beispieldateien je Format und `run.py`. |
 
 ## check.py
@@ -66,9 +69,9 @@ Ausgabe für `tests/samples/page.html`:
 
 | Treffer | Bedeutung |
 |---|---|
-| `FILLER` | Floskel aus der Musterliste, englisch oder deutsch. |
+| `FILLER` | Floskel aus `patterns.txt`. |
 | `SLOGAN` | Zwei Kurzsätze in einer Überschrift, einem Knopf oder einem String, dessen Schlüssel `title`, `button`, `cta` oder Ähnliches enthält. |
-| `DUP` | Derselbe Text ab 40 Zeichen zweimal in einer Datei. |
+| `DUP` | Derselbe Satz (ab 6 Wörtern) zweimal in einer HTML- oder Markdown-Seite. |
 
 - Eingabe: Dateien, Ordner, Adressen.
 - Websites: HTML, Markdown, Text, `.json`.
@@ -77,10 +80,24 @@ Ausgabe für `tests/samples/page.html`:
 - Windows: `.resw`, `.resx`, Text-Attribute in `.xaml`, `MessageBox.Show` und Text-Eigenschaften in `.cs`.
 - Flutter: `.arb`, UI-Aufrufe in `.dart`.
 - Rückgabewert: 1 bei Treffern, sonst 0. Als Pre-Commit-Hook oder CI-Schritt nutzbar.
-- Ausnahmeliste: `.jacdignore` im aktuellen Ordner oder `--ignore DATEI`. Ein Eintrag je Zeile; Text, der einen Eintrag enthält, wird übersprungen.
+- Ausnahmeliste: `.jacdignore` im aktuellen Ordner oder `--ignore DATEI`. Ein Eintrag je Zeile; Text, der einen Eintrag enthält, wird übersprungen. Vorlage: `.jacdignore.example`.
+- Eigene Muster: `--patterns DATEI` ersetzt `patterns.txt`.
+- Version: `python3 check.py --version`.
 - Braucht Python 3 und `curl`.
 - Überspringt Bau-Ordner und Ordner, die mit einem Punkt beginnen.
 - Grenzen: vergleicht mit einer festen Musterliste und findet Floskeln außerhalb der Liste nicht. Texte werden nicht über Dateien hinweg verglichen. Im Quelltext sieht es nur Zeichenketten in bekannten UI-Aufrufen.
+- An fünf öffentlichen Projekten erprobt (Android, iOS, Flutter, Windows): kein Absturz, höchstens 3 Sekunden je Projekt.
+
+### Pre-Commit-Hook
+
+```sh
+cat > .git/hooks/pre-commit <<'EOF'
+#!/bin/sh
+python3 ~/.claude/skills/deslopper/check.py $(git diff --cached --name-only --diff-filter=ACM) || {
+  echo "JACD: Floskeln gefunden. Beheben oder den Text in .jacdignore eintragen."; exit 1; }
+EOF
+chmod +x .git/hooks/pre-commit
+```
 - Die Ausgabe ist englisch.
 
 ## verify.py
@@ -106,6 +123,10 @@ python3 verify.py alt/ neu/          # zwei Ordner oder zwei Dateien
 ```sh
 python3 tests/run.py
 ```
+
+## Mitmachen
+
+Siehe `CONTRIBUTING.md` (englisch).
 
 ## Lizenz
 
