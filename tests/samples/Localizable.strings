@@ -1,0 +1,5 @@
+/* sample */
+"onboarding_title" = "Welcome to the app";
+"voice_red" = "Rot. Grün in %d Sekunden.";
+"error_generic" = "Oops! Something went wrong.";
+"save_button" = "Save";

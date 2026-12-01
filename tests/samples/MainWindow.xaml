@@ -1,0 +1,7 @@
+<Window x:Class="App.MainWindow" Title="Powerful. Simple.">
+  <StackPanel>
+    <TextBlock Text="Welcome to the transmitter" />
+    <TextBlock Text="{Binding Status}" />
+    <Button Content="Start transmission" Click="OnStart" />
+  </StackPanel>
+</Window>

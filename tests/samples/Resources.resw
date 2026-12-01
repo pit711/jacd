@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="StartButton.Content" xml:space="preserve"><value>Let's get started</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Receiver connected on {0}</value></data>
+</root>

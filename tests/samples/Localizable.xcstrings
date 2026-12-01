@@ -1,0 +1,4 @@
+{"sourceLanguage":"en","strings":{
+ "empty_title":{"localizations":{"en":{"stringUnit":{"state":"translated","value":"Nothing here. Yet."}},"de":{"stringUnit":{"state":"translated","value":"Noch keine Aufnahmen"}}}},
+ "release_notes":{"localizations":{"en":{"stringUnit":{"state":"translated","value":"Bug fixes and performance improvements"}}}}
+},"version":"1.0"}

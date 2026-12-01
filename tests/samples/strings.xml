@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wiz_need_title">Was du brauchst</string>
+    <string name="follow_hint">Karte folgt deiner Position. Zoomstufe bleibt unverändert.</string>
+    <string name="connect">Verbinden</string>
+</resources>

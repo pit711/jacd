@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>.t{background:#16181d;color:#d7dae0;border-radius:12px;padding:20px 22px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:hidden}
+.t b{color:#fff}.r{color:#ff8a80}.y{color:#ffd166}.g{color:#7ee2a8}.d{color:#8b93a1}.lab{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a756b;margin:0 0 8px}</style>
+<body><div class="row">
+<div><div class="lab">check.py finds the filler</div><div class="t"><b>$ python3 check.py tests/samples/</b>
+<span class="d">== tests/samples/ContentView.swift</span>
+  <span class="r">FILLER</span> ContentView.swift:6 Text: Welcome to the app
+  <span class="r">FILLER</span> ContentView.swift:8 Button: Let's go
+  <span class="y">SLOGAN</span> ContentView.swift:12 navigationTitle:
+         Built for you. Made to last.
+<span class="d">== tests/samples/strings.xml</span>
+  <span class="r">FILLER</span> strings.xml:3 wiz_need_title: Was du brauchst
+<span class="d">== tests/samples/page.html</span>
+  <span class="y">SLOGAN</span> page.html:5 h1: One board. That's all.
+  <span class="r">FILLER</span> page.html:6 h2: How it works
+  <span class="y">DUP</span>    page.html:10 also line 9: The receiver needs …</div></div>
+<div><div class="lab">verify.py proves that only text changed</div><div class="t"><b>$ python3 verify.py --git</b>
+<span class="g">OK    </span> app/res/values/strings.xml
+<span class="g">OK    </span> ios/ContentView.swift
+<span class="r">BROKEN</span> ios/Localizable.strings
+   placeholders or tags changed in open_file:
+   ['%@'] → []
+<span class="r">BROKEN</span> web/index.html
+   markup changed: ('h2', (('id', '"how"'),), '')
+   → ('h2', (('id', '"setup"'),), '')
+4 changed files, 2 with problems
+<span class="d"># exit code 1: fix before building</span></div></div>
+</div></body>
