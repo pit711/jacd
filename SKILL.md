@@ -65,7 +65,7 @@ A copy edit changes text and nothing else.
 
 ## Procedure
 
-1. **Inventory**: `python3 check.py <files, folders or URLs>` lists headings and hits with file and line: `FILLER` (known phrase), `SLOGAN` (two short sentences in a heading, button or title string), `DUP` (same text twice in one file). Then read the copy yourself; the script only knows the patterns in `patterns.txt` (English, German, French, Spanish, Italian, Dutch, Portuguese).
+1. **Inventory**: `python3 check.py <files, folders or URLs>` lists headings and hits with file and line: `FILLER` (known phrase), `SLOGAN` (two to four short sentences in a heading, button or title string), `DUP` (same text twice in one file). Then read the copy yourself; the script only knows the patterns in `patterns.txt` (English, German, French, Spanish, Italian, Dutch, Portuguese).
 2. **Old → new list.** In apps keep the string keys and change only the values. Show the list and wait for approval before changing any file. Names and terms that must stay go into `.jacdignore` (one per line).
 3. **Multilingual**: solve it structurally first (reuse existing factual text in the same language, language-neutral titles, delete lines). Translate only single words anew and say so in the report.
 4. **Apply** as a repeatable script with an assertion per replacement, on a copy. Render the page or build the app and look at it: lengths change, buttons and headings may wrap or truncate.

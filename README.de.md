@@ -70,7 +70,7 @@ Ausgabe für `tests/samples/page.html`:
 | Treffer | Bedeutung |
 |---|---|
 | `FILLER` | Floskel aus `patterns.txt`. |
-| `SLOGAN` | Zwei Kurzsätze in einer Überschrift, einem Knopf oder einem String, dessen Schlüssel `title`, `button`, `cta` oder Ähnliches enthält. |
+| `SLOGAN` | Zwei bis vier Kurzsätze in einer Überschrift, einem Knopf oder einem String, dessen Schlüssel `title`, `button`, `cta` oder Ähnliches enthält. |
 | `DUP` | Derselbe Satz (ab 6 Wörtern) zweimal in einer HTML- oder Markdown-Seite. |
 
 - Eingabe: Dateien, Ordner, Adressen.

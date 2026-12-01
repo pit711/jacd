@@ -8,7 +8,7 @@ def hits(f, ignore=()):
     return sorted((h['kind'], h['line'], h['text']) for h in check.check(f, f, open(p, encoding='utf-8').read(), ignore)[1])
 EXPECT = {
     'page.html': [('DUP', 10, 'The receiver needs firmware 2.2.6 or newer and a USB cable that carries data.'), ('FILLER', 6, 'How it works'),
-                  ('FILLER', 11, 'Learn more'), ('SLOGAN', 5, "One board. That's all.")],
+                  ('FILLER', 11, 'Learn more'), ('SLOGAN', 5, "One board. That's all."), ('SLOGAN', 12, 'One pin. One question. One brand.')],
     'clean.html': [],                                           # two factual sentences in body text are no slogan
     'Localizable.strings': [('FILLER', 2, 'Welcome to the app'), ('FILLER', 4, 'Oops! Something went wrong.')],
     'Localizable.xcstrings': [('FILLER', 3, 'Bug fixes and performance improvements'), ('SLOGAN', 2, 'Nothing here. Yet.')],

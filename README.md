@@ -70,7 +70,7 @@ Output for `tests/samples/page.html`:
 | Hit | Meaning |
 |---|---|
 | `FILLER` | Phrase from `patterns.txt`. |
-| `SLOGAN` | Two short sentences in a heading, a button or a string whose key contains `title`, `button`, `cta` or similar. |
+| `SLOGAN` | Two to four short sentences in a heading, a button or a string whose key contains `title`, `button`, `cta` or similar. |
 | `DUP` | The same sentence (6 words or more) twice in one HTML or Markdown page. |
 
 - Input: files, folders, URLs.

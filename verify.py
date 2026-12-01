@@ -14,7 +14,7 @@ Checks per changed file
 Exit code 1 if any file is BROKEN or NOT CHECKED."""
 import sys, os, re, json, subprocess
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 import xml.etree.ElementTree as ET
 
 PH = re.compile(r'%%|%(?:\d+\$)?[-+0 #]*\d*(?:\.\d+)?(?:ll|l|hh|h|z|q)?[@dDiuUxXoOfFeEgGcCsSpaA]|\$\{[^}]*\}|\\\([^)]*\)|\{[A-Za-z0-9_.,: ]*\}|\$[A-Za-z_]\w*|</?[A-Za-z][^>]*>|&[a-z]+;|\\[ntr"\']')

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-02)
+
+- `SLOGAN` also matches three and four short sentences ("One pin. One question. One brand.").
+
 ## 1.0.0 (2026-12-02)
 
 - Skill `deslopper` for Claude Code, English and German.

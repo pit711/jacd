@@ -60,7 +60,7 @@ Eine Textänderung ändert Text und sonst nichts.
 
 ## Vorgehen
 
-1. **Bestand**: `python3 check.py <dateien, ordner oder adressen>` listet Überschriften und Treffer mit Datei und Zeile: `FILLER` (bekannte Floskel), `SLOGAN` (zwei Kurzsätze in Überschrift, Knopf oder Titel-String), `DUP` (derselbe Text zweimal in einer Datei). Danach selbst lesen; das Skript kennt nur die Muster aus `patterns.txt` (Englisch, Deutsch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch).
+1. **Bestand**: `python3 check.py <dateien, ordner oder adressen>` listet Überschriften und Treffer mit Datei und Zeile: `FILLER` (bekannte Floskel), `SLOGAN` (zwei bis vier Kurzsätze in Überschrift, Knopf oder Titel-String), `DUP` (derselbe Text zweimal in einer Datei). Danach selbst lesen; das Skript kennt nur die Muster aus `patterns.txt` (Englisch, Deutsch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch).
 2. **Liste alt → neu** aufstellen. Bei Apps Schlüssel der Strings beibehalten, nur Werte ändern. Liste zeigen und auf Zustimmung warten, bevor eine Datei geändert wird. Namen und Begriffe, die bleiben müssen, kommen in `.jacdignore` (einer je Zeile).
 3. **Mehrsprachig**: erst strukturell lösen (vorhandene sachliche Texte derselben Sprache wiederverwenden, sprachneutrale Titel, Zeilen streichen). Nur einzelne Wörter neu übersetzen und das im Bericht nennen.
 4. **Umsetzen** als wiederholbares Skript mit Zusicherung je Ersetzung, auf einer Kopie. Rendern oder App bauen und ansehen: Längen ändern sich, Knöpfe und Überschriften können umbrechen oder abschneiden.

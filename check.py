@@ -8,13 +8,13 @@ Reads HTML (also from URLs), Markdown/text, iOS (.strings, .xcstrings, Info.plis
 Windows (.resx, .resw, .xaml, .cs), Flutter/web (.arb, .json, .dart). In source code it reads only the text of UI calls
 such as Text("…"), Button("…") or Content="…". It never changes a file.
 Reports  FILLER  phrase from patterns.txt (English, German, French, Spanish, Italian, Dutch, Portuguese)
-         SLOGAN  two short sentences in a heading, button or title string
+         SLOGAN  two to four short sentences in a heading, button or title string
          DUP     the same sentence twice in one page (HTML, Markdown)
 Ignore list: .jacdignore in the current folder or --ignore FILE; one entry per line, text that contains an entry is skipped.
 Exit code 1 when there are hits. It only knows known patterns; new filler has to be read."""
 import sys, os, re, html, json, subprocess
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def load_patterns(path=None):
@@ -28,7 +28,7 @@ def load_patterns(path=None):
     return out
 
 RX = load_patterns()
-TWO = re.compile(r'^[A-ZÄÖÜ][^.!?]{2,28}\.\s+[A-ZÄÖÜ][^.!?]{2,28}\.$')      # "One board. That's all."
+TWO = re.compile(r'^[A-ZÄÖÜ][^.!?]{2,28}\.(\s+[A-ZÄÖÜ][^.!?]{2,28}\.){1,3}$')   # "One board. That's all." / "One pin. One question. One brand."
 TITLEKEY = re.compile(r'title|head|btn|button|cta|slogan|tagline|claim', re.I)   # string keys that hold headings or buttons
 EXT = ('.html', '.htm', '.md', '.txt', '.strings', '.xcstrings', '.xml', '.arb', '.json', '.plist', '.swift', '.kt', '.dart', '.resx', '.resw', '.xaml', '.cs')
 # UI calls whose first string argument is visible copy (Swift/SwiftUI, Kotlin/Compose, Dart/Flutter)
